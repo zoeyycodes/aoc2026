@@ -24,11 +24,7 @@ impl<'a> Robot<'a> {
         loop {
             self.distance += 1;
 
-            if self.position == (self.waypoints.len() - 1) {
-                self.position = 0;
-            } else {
-                self.position += 1;
-            }
+            self.position = (self.position + 1) % self.waypoints.len();
 
             if self.waypoints[self.position] == next_point {
                 break;
