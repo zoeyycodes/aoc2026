@@ -4,15 +4,13 @@ advent_of_code::solution!(2);
 
 struct Robot<'a> {
     waypoints: [&'a str; 6],
-    position: usize,
-    distance: u64,
+    distance: usize,
 }
 
 impl<'a> Robot<'a> {
     fn new(waypoints: [&'a str; 6]) -> Robot<'a> {
         Robot {
             waypoints,
-            position: 0,
             distance: 0,
         }
     }
@@ -24,16 +22,14 @@ impl<'a> Robot<'a> {
         loop {
             self.distance += 1;
 
-            self.position = (self.position + 1) % self.waypoints.len();
-
-            if self.waypoints[self.position] == next_point {
+            if self.waypoints[self.distance % self.waypoints.len()] == next_point {
                 break;
             }
         }
     }
 
     fn get_distance(&self) -> u64 {
-        self.distance
+        self.distance as u64
     }
 }
 
@@ -41,8 +37,7 @@ struct Robot2<'a> {
     instruction_map: HashMap<char, usize>,
 
     waypoints: [&'a str; 6],
-    position: usize,
-    distance: u64,
+    distance: usize,
 }
 
 impl<'a> Robot2<'a> {
@@ -56,7 +51,6 @@ impl<'a> Robot2<'a> {
         Self {
             instruction_map: map,
             waypoints,
-            position: 0,
             distance: 0,
         }
     }
@@ -84,13 +78,12 @@ impl<'a> Robot2<'a> {
             let (instruction, amount, instruction_distance) = *instructions.first().unwrap();
 
             self.instruction_map.insert(*instruction, *amount - 1);
-            self.distance += instruction_distance as u64;
-            self.position = (self.position + instruction_distance) % self.waypoints.len();
+            self.distance += instruction_distance;
         }
     }
 
     fn calculate_distance(&self, next_point: &str) -> usize {
-        let mut temp_pos = self.position;
+        let mut temp_pos = self.distance % self.waypoints.len();
         let mut temp_distance = 0;
 
         loop {
@@ -111,7 +104,7 @@ impl<'a> Robot2<'a> {
     }
 
     fn get_distance(&self) -> u64 {
-        self.distance
+        self.distance as u64
     }
 }
 
