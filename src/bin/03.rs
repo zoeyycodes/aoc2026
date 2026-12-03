@@ -14,14 +14,14 @@ impl Forest {
         let max = self.area.len();
 
         for (row_idx, row) in self.area.iter().enumerate() {
-            for (col_idx, _) in row.iter().enumerate() {
+            for (col_idx, col) in row.iter().enumerate() {
                 let mut size = 1;
                 loop {
                     if col_idx + size > max || row_idx + size > max {
                         break;
                     }
 
-                    if self.check_square((row_idx, col_idx), size) {
+                    if self.check_square((row_idx, col_idx), col, size) {
                         count += 1;
                     }
                     size += 1;
@@ -37,7 +37,7 @@ impl Forest {
         let max = self.area.len();
 
         for (row_idx, row) in self.area.iter().enumerate() {
-            for (col_idx, _) in row.iter().enumerate() {
+            for (col_idx, col) in row.iter().enumerate() {
                 let mut size = 1;
                 loop {
                     if col_idx + size > max || row_idx + size > max {
@@ -45,7 +45,7 @@ impl Forest {
                     }
 
                     if size == 1 {
-                        if self.check_square((row_idx, col_idx), size) {
+                        if self.check_square((row_idx, col_idx), col, size) {
                             count += 1;
                         }
                     } else {
@@ -64,20 +64,19 @@ impl Forest {
         count
     }
 
-    fn check_square(&self, tl: (usize, usize), size: usize) -> bool {
-        let top_left = (tl.0, tl.1);
+    fn check_square(&self, tl: (usize, usize), col: &bool, size: usize) -> bool {
         let top_right = (tl.0, (tl.1 + size));
         let bottom_left = ((tl.0 + size), (tl.1));
         let bottom_right = ((tl.0 + size), (tl.1 + size));
 
         matches!(
             (
-                self.get_coord(top_left),
+                col,
                 self.get_coord(top_right),
                 self.get_coord(bottom_left),
                 self.get_coord(bottom_right),
             ),
-            (Some(true), Some(true), Some(true), Some(true))
+            (true, Some(true), Some(true), Some(true))
         )
     }
 
